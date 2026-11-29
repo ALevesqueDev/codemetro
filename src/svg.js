@@ -14,6 +14,9 @@ export const THEMES = {
 /** Text inside SVG must never be read as markup: a file can be called "<script>.js". */
 export const escapeXml = (text) => String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+/** "1 file", "2 files": the count with its word in the right number. */
+const count = (n, word, plural = `${word}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? word : plural}`;
+
 /** Station radius in pixels: interchanges and much-imported files are bigger. */
 export function radiusOf(station) {
   const base = station.lines.length > 1 ? 8 + 2.5 * (station.lines.length - 1) : 5.5;
@@ -122,7 +125,7 @@ export function renderSvg(map, { theme = 'light' } = {}) {
 
   // Title block.
   out.push(`<text x="60" y="78" font-size="44" font-weight="800" fill="${t.text}" letter-spacing="-1">${escapeXml(map.name)}</text>`);
-  out.push(`<text x="62" y="112" font-size="16" fill="${t.muted}">${escapeXml(`${map.stats.lines} lines · ${map.stats.stations} stations · ${map.stats.interchanges} interchanges · ${map.stats.connections} connections`)}</text>`);
+  out.push(`<text x="62" y="112" font-size="16" fill="${t.muted}">${escapeXml(`${count(map.stats.lines, 'line')} · ${count(map.stats.stations, 'station')} · ${count(map.stats.interchanges, 'interchange')} · ${count(map.stats.connections, 'connection')}`)}</text>`);
   out.push(`<rect x="60" y="126" width="64" height="5" rx="2.5" fill="${map.lines[0]?.color ?? t.text}"/>`);
 
   // Tracks: a wide casing in the background color under each line keeps crossings readable.
@@ -163,7 +166,7 @@ export function renderSvg(map, { theme = 'light' } = {}) {
     const ly = legendTop + 34 + Math.floor(i / 3) * 30;
     out.push(`<g class="legend" data-line="${line.id}"><rect x="${lx}" y="${ly - 9}" width="34" height="18" rx="9" fill="${line.color}"/>`);
     out.push(`<text x="${lx + 17}" y="${ly + 1}" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle" dominant-baseline="central">${i + 1}</text>`);
-    out.push(`<text x="${lx + 44}" y="${ly + 1}" font-size="14" font-weight="600" fill="${t.text}" dominant-baseline="central">${escapeXml(line.name)} <tspan fill="${t.muted}" font-weight="400">· ${line.own.length} stations</tspan></text></g>`);
+    out.push(`<text x="${lx + 44}" y="${ly + 1}" font-size="14" font-weight="600" fill="${t.text}" dominant-baseline="central">${escapeXml(line.name)} <tspan fill="${t.muted}" font-weight="400">· ${count(line.own.length, 'station')}</tspan></text></g>`);
   });
   out.push(`<text x="${width - 60}" y="${height - 24}" font-size="12" fill="${t.muted}" text-anchor="end">made with codemetro · github.com/ALevesqueDev/codemetro</text>`);
   out.push('</svg>');

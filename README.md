@@ -120,9 +120,9 @@ npm test
 Expected `npm test` output (end of the report):
 
 ```
-ℹ tests 20
+ℹ tests 21
 ℹ suites 0
-ℹ pass 20
+ℹ pass 21
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
@@ -166,6 +166,19 @@ codemetro/
 - The map shows up to 260 stations, the most connected files, so it stays readable.
 - Automatic metro layout is a hard problem: the map is clear and deterministic, but not as polished as one drawn by hand.
 
+## More tools
+
+Free and open source, like this one.
+
+| Tool | What it does |
+| --- | --- |
+| [**rewind**](https://github.com/ALevesqueDev/rewind) | Watch any file in your git history write itself, then export it as a GIF |
+| [**codegraveyard**](https://github.com/ALevesqueDev/codegraveyard) | Find the dead code in your JS/TS project and visit it in a graveyard |
+| [**Repopolis**](https://github.com/ALevesqueDev/repopolis) | Fly through any GitHub repository as a 3D city at night |
+| [**Unlocate**](https://github.com/ALevesqueDev/unlocate) | See what your photos reveal (GPS location, date, device), then remove it |
+
 ## License
 
 [MIT](LICENSE) © André Levesque
+
+If codemetro showed you something new about your code, a ⭐ helps other people find it.

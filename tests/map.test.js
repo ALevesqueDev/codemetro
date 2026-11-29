@@ -87,6 +87,13 @@ test('svg: light and dark posters, with title, stats and legend', () => {
   assert.equal((light.match(/class="legend"/g) ?? []).length, demo.lines.length);
 });
 
+test('svg: counts of one are singular ("1 interchange", not "1 interchanges")', () => {
+  const svg = renderSvg({ ...demo, stats: { ...demo.stats, interchanges: 1, connections: 1 } });
+  assert.match(svg, /1 interchange · 1 connection</);
+  assert.match(svg, /\d+ stations/); // more than one stays plural
+  assert.doesNotMatch(svg, /\b1 (interchanges|stations|connections|lines)\b/);
+});
+
 test('json: everything the browser needs, as plain data', () => {
   const json = JSON.parse(JSON.stringify(toJson(demo)));
   assert.equal(json.stations.length, demo.stations.size);

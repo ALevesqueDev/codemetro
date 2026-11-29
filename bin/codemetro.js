@@ -59,13 +59,16 @@ function openBrowser(url) {
   spawn(command, params, { detached: true, stdio: 'ignore' }).on('error', () => console.log(`  Open ${url} in your browser.`)).unref();
 }
 
+/** "1 file", "2 files": the count with its word in the right number. */
+const count = (n, word, plural = `${word}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? word : plural}`;
+
 /** Build the map, and say how it went. */
 async function load() {
   const started = Date.now();
   const map = args.demo ? buildMetro('demo-shop', demoSources()) : await mapRepository(resolve(args.repo));
   const { stats } = map;
   if (!args.json) {
-    console.log(`  ${stats.files} files · ${stats.lines} lines · ${stats.stations} stations · ${stats.interchanges} interchanges · ${stats.connections} connections (${Date.now() - started} ms)`);
+    console.log(`  ${count(stats.files, 'file')} · ${count(stats.lines, 'line')} · ${count(stats.stations, 'station')} · ${count(stats.interchanges, 'interchange')} · ${count(stats.connections, 'connection')} (${Date.now() - started} ms)`);
     if (stats.hidden) console.log(`  The ${stats.hidden} least connected files are left off the map to keep it readable.`);
   }
   return map;

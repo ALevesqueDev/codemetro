@@ -1,0 +1,78 @@
+:root {
+  --bg: #f7f4ec;
+  --panel: #ffffff;
+  --line: #e3ddd0;
+  --text: #1b1d22;
+  --muted: #6b6f78;
+  --accent: #e4002b;
+  color-scheme: light;
+  font: 14px/1.5 Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+:root[data-theme="dark"] {
+  --bg: #0f1218;
+  --panel: #161a22;
+  --line: #262c38;
+  --text: #eef1f6;
+  --muted: #8b93a3;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); overflow: hidden; }
+button, input, .button { font: inherit; color: inherit; }
+button, .button {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; font-weight: 600;
+}
+button:hover, .button:hover { border-color: var(--text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top {
+  position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 16px;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+.brand svg { width: 26px; height: 26px; }
+.brand path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.brand circle { fill: var(--panel); stroke: var(--text); stroke-width: 2.5; }
+.search { flex: 1; max-width: 420px; }
+.search input { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; }
+.buttons { display: flex; gap: 6px; margin-left: auto; }
+
+.viewport { position: fixed; inset: 0; overflow: hidden; cursor: grab; touch-action: none; }
+.viewport.dragging { cursor: grabbing; }
+.map { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.map svg { display: block; }
+.message { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); padding: 24px; text-align: center; }
+
+/* Hover and selection: everything else fades. */
+.map .station, .map .labels text { cursor: pointer; }
+.map.focus .line:not(.on), .map.focus .station:not(.on), .map.focus .labels text:not(.on), .map.focus .legend:not(.on) { opacity: 0.12; transition: opacity 0.15s; }
+.map .station.on { stroke-width: 5; }
+.map .station.source { fill: #fbbf24; }
+.map .station.impact { fill: #fde68a; }
+
+.card {
+  position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 52px; z-index: 6; width: min(320px, calc(100vw - 32px));
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.35);
+}
+.card h2 { margin: 6px 0 2px; font-size: 20px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.card .path { margin: 0 0 12px; color: var(--muted); font: 12px ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.card .close { position: absolute; top: 8px; right: 8px; border: 0; background: none; font-size: 20px; padding: 2px 8px; }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+.badges span { color: #fff; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 9px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+.facts dt { color: var(--muted); font-size: 11px; }
+.facts dd { margin: 0; font-size: 18px; font-weight: 800; }
+.impact { margin: 12px 0 0; font-size: 13px; }
+.impact b { color: var(--accent); }
+
+.hint { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 16px 12px; text-align: center; color: var(--muted); font-size: 12px; pointer-events: none; }
+
+@media (max-width: 640px) {
+  .top { flex-wrap: wrap; }
+  .search { order: 3; flex-basis: 100%; max-width: none; }
+  .hint { display: none; }
+}

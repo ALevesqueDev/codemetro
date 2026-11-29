@@ -1,0 +1,17 @@
+{
+  "name": "codemetro",
+  "version": "1.0.0",
+  "description": "Your codebase as a metro map: folders are lines, files are stations, shared files are interchanges. An SVG poster in one command.",
+  "type": "module",
+  "bin": { "codemetro": "bin/codemetro.js" },
+  "files": ["bin", "src", "public"],
+  "scripts": {
+    "start": "node bin/codemetro.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20.12" },
+  "repository": { "type": "git", "url": "https://github.com/ALevesqueDev/codemetro.git" },
+  "keywords": ["metro-map", "dependency-graph", "architecture", "visualization", "svg", "codebase", "imports", "developer-tools"],
+  "author": "André Levesque",
+  "license": "MIT"
+}
